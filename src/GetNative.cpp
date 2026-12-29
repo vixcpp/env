@@ -13,17 +13,21 @@ namespace vix::env
   EnvNativeStringResult get_native(std::string_view key)
   {
     if (key.empty()) return make_env_error(EnvErrorCode::EmptyKey, "environment key cannot be empty");
-    const auto letter = [](char value) {
-      return (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z') || value == '_';
-    };
-    if (key.size() > 32767 || !letter(key.front()))
+    if (key.size() > 32767 || key.find('=') != std::string_view::npos ||
+        key.find('\0') != std::string_view::npos)
       return make_env_error(EnvErrorCode::InvalidKey, "native environment key is invalid");
-    for (const char value : key)
-      if (!letter(value) && !(value >= '0' && value <= '9'))
-        return make_env_error(EnvErrorCode::InvalidKey, "native environment key is invalid");
     constexpr std::size_t limit = 1024 * 1024;
 #ifdef _WIN32
-    const std::wstring name(key.begin(), key.end());
+    // Public Windows keys are UTF-8; values retain the native UTF-16 encoding.
+    const auto keyBytes = static_cast<int>(key.size()); // Bounded above before narrowing.
+    const int keyUnits = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+                                            key.data(), keyBytes, nullptr, 0);
+    if (keyUnits <= 0)
+      return make_env_error(EnvErrorCode::InvalidKey, "native environment key is not valid UTF-8");
+    std::wstring name(static_cast<std::size_t>(keyUnits), L'\0');
+    if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, key.data(), keyBytes,
+                           name.data(), keyUnits) != keyUnits)
+      return make_env_error(EnvErrorCode::InvalidKey, "cannot decode native environment key");
     DWORD capacity = 256;
     for (unsigned attempt = 0; attempt != 3; ++attempt)
     {

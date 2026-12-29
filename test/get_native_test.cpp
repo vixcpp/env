@@ -1,7 +1,7 @@
 #include <vix/env/GetNative.hpp>
 #include <vix/error/ErrorCode.hpp>
 #include <cstdlib>
-#include <iostream>
+#include <cstdio>
 #include <stdexcept>
 #ifdef _WIN32
 #ifndef NOMINMAX
@@ -31,6 +31,25 @@ namespace
       try { write(previous ? &previous.value() : nullptr); } catch (...) {}
     }
   };
+
+  void check_name(std::string_view name, const vix::env::NativeEnvironmentString &nativeName)
+  {
+    const auto previous = vix::env::get_native(name);
+    require(previous || previous.error().code() == vix::error::ErrorCode::NotFound,
+            "OS-native environment name was rejected");
+    const auto set = [&nativeName](const vix::env::NativeEnvironmentString *value) {
+#ifdef _WIN32
+      return SetEnvironmentVariableW(nativeName.c_str(), value ? value->c_str() : nullptr) != 0;
+#else
+      return (value ? ::setenv(nativeName.c_str(), value->c_str(), 1) : ::unsetenv(nativeName.c_str())) == 0;
+#endif
+    };
+    const vix::env::NativeEnvironmentString value(12, static_cast<vix::env::NativeEnvironmentString::value_type>('x'));
+    require(set(&value), "cannot set native-name test value");
+    const auto observed = vix::env::get_native(name);
+    require(set(previous ? &previous.value() : nullptr), "cannot restore native-name test value");
+    require(observed && observed.value() == value, "OS-native environment name was not decoded faithfully");
+  }
 }
 int main()
 {
@@ -63,11 +82,31 @@ int main()
 #endif
     write(nullptr);
     require(owned.value() == text, "native environment result borrowed process storage");
-    for (const auto invalid : {std::string_view{}, std::string_view{"A=B"}, std::string_view{"1KEY"}, std::string_view{"A\0B", 3}})
-      require(!vix::env::get_native(invalid), "invalid native key was accepted");
+    for (const auto invalid : {std::string_view{}, std::string_view{"A=B"}, std::string_view{"A\0B", 3}})
+    {
+      const auto rejected = vix::env::get_native(invalid);
+      require(!rejected && rejected.error().code() == vix::error::ErrorCode::InvalidArgument,
+              "invalid native key lost its error category");
+    }
+    const auto oversizedKey = vix::env::get_native(std::string(32768, 'a'));
+    require(!oversizedKey && oversizedKey.error().code() == vix::error::ErrorCode::InvalidArgument,
+            "oversized native key was accepted");
+#ifdef _WIN32
+    check_name("ProgramFiles(x86)", L"ProgramFiles(x86)");
+    check_name("1VIX_NATIVE_ENV", L"1VIX_NATIVE_ENV");
+    check_name("VIX_ENV_\xce\xbb_\xe4\xb8\xad", L"VIX_ENV_\u03bb_\u4e2d");
+    const auto invalidUtf8 = vix::env::get_native("VIX_ENV_\xff");
+    require(!invalidUtf8 && invalidUtf8.error().code() == vix::error::ErrorCode::InvalidArgument,
+            "invalid UTF-8 Windows environment name was accepted");
+#else
+    check_name("ProgramFiles(x86)", "ProgramFiles(x86)");
+    check_name("1VIX_NATIVE_ENV", "1VIX_NATIVE_ENV");
+    check_name("VIX_ENV_\xce\xbb_\xe4\xb8\xad", "VIX_ENV_\xce\xbb_\xe4\xb8\xad");
+    check_name("VIX_ENV_\xff", "VIX_ENV_\xff");
+#endif
     const auto path = vix::env::get_native("PATH");
     require(path || path.error().code() == vix::error::ErrorCode::NotFound, "ordinary native PATH acquisition failed");
-    std::cout << "native environment encoding, ownership, empty and missing values passed\n";
+    std::puts("native environment names, encoding, ownership, empty and missing values passed");
   }
-  catch (const std::exception &error) { std::cerr << error.what() << '\n'; return 1; }
+  catch (const std::exception &error) { std::fprintf(stderr, "%s\n", error.what()); return 1; }
 }

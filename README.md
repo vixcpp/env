@@ -281,9 +281,11 @@ All with:
 
 
 `get_native("PATH")` returns an owned OS-native string (`std::wstring` on
-Windows, unchanged `std::string` bytes on POSIX). It accepts portable ASCII
-environment keys, distinguishes missing and empty values, and limits values to
-1 Mi native code units. It does not change the encoding behavior of `get()` or
+Windows, unchanged `std::string` bytes on POSIX). Keys are UTF-8 on Windows and
+unchanged bytes on POSIX, including native names such as `ProgramFiles(x86)`.
+Empty keys, NUL, `=` and keys longer than 32767 bytes are rejected; Windows
+also rejects invalid UTF-8 keys. The API distinguishes missing and empty values
+and limits values to 1 Mi native code units. It does not change the encoding behavior of `get()` or
 the legacy API. Windows reads use the Unicode OS environment, including changes
 made through `SetEnvironmentVariableW`; environment mutation still requires
 external synchronization.

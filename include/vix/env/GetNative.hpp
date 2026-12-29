@@ -14,7 +14,9 @@ namespace vix::env
   using EnvNativeStringResult = vix::error::Result<NativeEnvironmentString>;
 
   // Read an owned OS-native value: UTF-16 on Windows, unchanged bytes on POSIX.
-  // Keys use the portable ASCII identifier syntax [A-Za-z_][A-Za-z0-9_]*.
+  // Keys use UTF-8 on Windows and unchanged bytes on POSIX. OS-native names
+  // such as ProgramFiles(x86) are supported. Empty keys, NUL, '=' and keys
+  // longer than 32767 bytes are rejected (as is invalid UTF-8 on Windows).
   // Missing and present-empty values are distinct. Values are bounded to
   // 1 Mi native code units; a repeatedly growing Windows value fails explicitly.
   // Concurrent mutation requires the same external synchronization as get().
