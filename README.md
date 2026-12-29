@@ -279,3 +279,11 @@ All with:
 - strong error handling
 - zero magic
 
+
+`get_native("PATH")` returns an owned OS-native string (`std::wstring` on
+Windows, unchanged `std::string` bytes on POSIX). It accepts portable ASCII
+environment keys, distinguishes missing and empty values, and limits values to
+1 Mi native code units. It does not change the encoding behavior of `get()` or
+the legacy API. Windows reads use the Unicode OS environment, including changes
+made through `SetEnvironmentVariableW`; environment mutation still requires
+external synchronization.

@@ -24,6 +24,7 @@
 
 #include <vix/env/Has.hpp>
 #include <vix/env/Get.hpp>
+#include <vix/env/GetNative.hpp>
 #include <vix/env/GetOr.hpp>
 #include <vix/env/Set.hpp>
 #include <vix/env/Unset.hpp>

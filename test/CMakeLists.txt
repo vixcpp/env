@@ -33,6 +33,7 @@ function(vix_env_add_test test_name test_source)
 endfunction()
 
 vix_env_add_test(vix_env_get_test get_test.cpp)
+vix_env_add_test(vix_env_get_native_test get_native_test.cpp)
 vix_env_add_test(vix_env_get_bool_test get_bool_test.cpp)
 vix_env_add_test(vix_env_get_int_test get_int_test.cpp)
 vix_env_add_test(vix_env_get_uint_test get_uint_test.cpp)
