@@ -5,6 +5,18 @@ name = "vix-env"
 cxx-standard = "c++20"
 
 [[targets]]
+name = "env-native"
+kind = "static"
+output-name = "vix_env_native"
+sources = ["src/GetNative.cpp", "src/Raw.cpp"]
+includes = { public = ["include"] }
+
+[[targets.local-uses]]
+member = "error"
+target = "error"
+visibility = "public"
+
+[[targets]]
 name = "env"
 kind = "static"
 output-name = "vix_env"
@@ -15,7 +27,6 @@ sources = [
     "src/GetBool.cpp",
     "src/GetDouble.cpp",
     "src/GetInt.cpp",
-    "src/GetNative.cpp",
     "src/GetOr.cpp",
     "src/GetUint.cpp",
     "src/Has.cpp",
@@ -25,11 +36,11 @@ sources = [
     "src/LoadLayered.cpp",
     "src/ParseContent.cpp",
     "src/ParseLine.cpp",
-    "src/Raw.cpp",
     "src/Set.cpp",
     "src/Unset.cpp",
 ]
 includes = { public = ["include"] }
+uses = { public = ["env-native"] }
 
 [[targets.local-uses]]
 member = "error"
