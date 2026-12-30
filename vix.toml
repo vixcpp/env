@@ -1,0 +1,55 @@
+format = 2
+
+[project]
+name = "vix-env"
+cxx-standard = "c++20"
+
+[[targets]]
+name = "env"
+kind = "static"
+output-name = "vix_env"
+sources = [
+    "src/EnvFile.cpp",
+    "src/EnvResolver.cpp",
+    "src/Get.cpp",
+    "src/GetBool.cpp",
+    "src/GetDouble.cpp",
+    "src/GetInt.cpp",
+    "src/GetNative.cpp",
+    "src/GetOr.cpp",
+    "src/GetUint.cpp",
+    "src/Has.cpp",
+    "src/Legacy.cpp",
+    "src/LoadFile.cpp",
+    "src/LoadIntoProcess.cpp",
+    "src/LoadLayered.cpp",
+    "src/ParseContent.cpp",
+    "src/ParseLine.cpp",
+    "src/Raw.cpp",
+    "src/Set.cpp",
+    "src/Unset.cpp",
+]
+includes = { public = ["include"] }
+
+[[targets.local-uses]]
+member = "error"
+target = "error"
+visibility = "public"
+
+[[targets.local-uses]]
+member = "path"
+target = "path"
+visibility = "public"
+
+[[targets]]
+name = "get-native-test"
+kind = "executable"
+default-build = false
+sources = ["test/get_native_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "get-native-test"
+target = "get-native-test"
+timeout-ms = 10000
