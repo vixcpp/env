@@ -64,3 +64,185 @@ compile = { private = { assertions = true } }
 name = "get-native-test"
 target = "get-native-test"
 timeout-ms = 10000
+
+[[targets]]
+name = "get-test"
+kind = "executable"
+default-build = false
+sources = ["test/get_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "get-test"
+target = "get-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "get-bool-test"
+kind = "executable"
+default-build = false
+sources = ["test/get_bool_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "get-bool-test"
+target = "get-bool-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "get-int-test"
+kind = "executable"
+default-build = false
+sources = ["test/get_int_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "get-int-test"
+target = "get-int-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "get-uint-test"
+kind = "executable"
+default-build = false
+sources = ["test/get_uint_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "get-uint-test"
+target = "get-uint-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "get-double-test"
+kind = "executable"
+default-build = false
+sources = ["test/get_double_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "get-double-test"
+target = "get-double-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "legacy-compat-test"
+kind = "executable"
+default-build = false
+sources = ["test/legacy_compat_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "legacy-compat-test"
+target = "legacy-compat-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "has-test"
+kind = "executable"
+default-build = false
+sources = ["test/has_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "has-test"
+target = "has-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "set-test"
+kind = "executable"
+default-build = false
+sources = ["test/set_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "set-test"
+target = "set-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "unset-test"
+kind = "executable"
+default-build = false
+sources = ["test/unset_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "unset-test"
+target = "unset-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "parse-line-test"
+kind = "executable"
+default-build = false
+sources = ["test/parse_line_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "parse-line-test"
+target = "parse-line-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "parse-content-test"
+kind = "executable"
+default-build = false
+sources = ["test/parse_content_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "parse-content-test"
+target = "parse-content-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "load-file-test"
+kind = "executable"
+default-build = false
+sources = ["test/load_file_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "load-file-test"
+target = "load-file-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "load-layered-test"
+kind = "executable"
+default-build = false
+sources = ["test/load_layered_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "load-layered-test"
+target = "load-layered-test"
+timeout-ms = 30000
+
+[[targets]]
+name = "resolve-env-file-test"
+kind = "executable"
+default-build = false
+sources = ["test/resolve_env_file_test.cpp"]
+uses = { private = ["env"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "resolve-env-file-test"
+target = "resolve-env-file-test"
+timeout-ms = 30000
